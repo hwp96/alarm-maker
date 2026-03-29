@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>아이폰 벨소리 생성기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- 헤더 -->
+    <header class="header">
+      <h1 class="header__title">🔔 아이폰 벨소리 생성기</h1>
+      <p class="header__subtitle">나만의 알람을 만들어요</p>
+    </header>
+
+    <!-- 1. 파일 업로드 -->
+    <section class="section" id="section-upload">
+      <div class="upload-area" id="upload-area">
+        <input type="file" id="file-input" accept="audio/*,video/*" hidden />
+        <div class="upload-area__icon">🎵</div>
+        <p class="upload-area__text">음악 또는 동영상을 올려주세요</p>
+        <p class="upload-area__hint">MP3, WAV, MP4, MOV 등 지원</p>
+        <button class="btn btn--primary" id="upload-btn">파일 선택</button>
+      </div>
+      <p class="file-name" id="file-name"></p>
+    </section>
+
+    <!-- 2. 파형 & 구간 선택 -->
+    <section class="section section--waveform hidden" id="section-waveform">
+      <div class="waveform-wrap">
+        <canvas id="waveform-canvas"></canvas>
+        <canvas id="selection-canvas"></canvas>
+      </div>
+      <div class="time-info">
+        <span id="time-start">시작: 0:00</span>
+        <span id="time-duration">길이: 0:00</span>
+        <span id="time-end">끝: 0:00</span>
+      </div>
+    </section>
+
+    <!-- 3. 컨트롤 버튼 -->
+    <section class="section section--controls hidden" id="section-controls">
+      <button class="btn btn--secondary" id="preview-btn">
+        <span id="preview-icon">▶</span> 미리듣기
+      </button>
+      <button class="btn btn--primary" id="convert-btn">
+        ✂️ 잘라서 다운로드
+      </button>
+    </section>
+
+    <!-- 4. 변환 진행 상태 -->
+    <section class="section hidden" id="section-progress">
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text">변환 준비 중...</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 완료 팝업 -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal">
+      <p class="modal__title">✅ 다운로드 완료!</p>
+      <p class="modal__body">
+        🔔 벨소리로 설정하는 방법:<br>
+        파일 앱 → 다운로드받은 파일 꾹 누르기<br>
+        → 공유 → 벨소리로 설정
+      </p>
+      <button class="btn btn--primary" id="modal-close">확인</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
